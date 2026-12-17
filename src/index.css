@@ -1,0 +1,83 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/public-sans';
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #0e2430;
+  --color-ink-2: #173746;
+  --color-paper: #f4f6f5;
+  --color-card: #ffffff;
+  --color-line: #d9e0de;
+  --color-brass: #e3a92b;
+  --color-brass-deep: #b98315;
+  --color-water: #2c7a8c;
+  --color-alarm: #d64532;
+  --color-muted: #5b6d73;
+
+  --font-display: 'Archivo Variable', system-ui, sans-serif;
+  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Wide, heavy lettering, like the name painted on a van */
+.van {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 0.9;
+}
+.display {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+
+/* The one loud thing: a brass livery stripe */
+.stripe {
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--color-brass) 0 18px,
+    var(--color-ink) 18px 36px
+  );
+}
+
+@keyframes slide-in {
+  from { transform: translateX(-12%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes rise {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.anim-stripe { animation: slide-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.anim-rise { animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(61 200 120 / 0.55); }
+  50% { box-shadow: 0 0 0 6px rgb(61 200 120 / 0); }
+}
+.live-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+
+/* Boiler panel */
+.needle, .needle-idle { transform-box: view-box; transform-origin: 60px 60px; }
+@keyframes idle { 0%,100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+.needle-idle { animation: idle 2.6s ease-in-out infinite; }
+@keyframes flicker { 0%,100% { transform: scale(1, 1); } 40% { transform: scale(.94, 1.06); } 70% { transform: scale(1.04, .95); } }
+.flame-on { transform-origin: 50% 100%; animation: flicker 0.9s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .15; } }
+.lcd-blink { animation: blink 1s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+:focus-visible { outline: 3px solid var(--color-brass); outline-offset: 2px; }
